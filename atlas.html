@@ -5,9 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>الأطلس التفاعلي للغات القديمة | Ancient Languages</title>
     <link rel="stylesheet" href="theme.css">
+    <!-- تضمين خطوط Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    <!-- مكتبة الخرائط التفاعلية المجانية Leaflet -->
-    <link rel="stylesheet" href="https://unpkg.com" />
+    <!-- مكتبة الخرائط التفاعلية المجانية Leaflet (تم تصحيح الرابط) -->
+    <link rel="stylesheet" href="https://unpkg.com" crossorigin="" />
     <style>
         .atlas-section {
             padding: 40px 20px;
@@ -54,11 +57,21 @@
 </head>
 <body>
 
-    <!-- الشريط العلوي والتنقل الموحد -->
+    <!-- الشريط العلوي والتنقل الموحد مع زر اللغة -->
     <header class="site-header">
+        <div class="top-bar">
+            <div class="container">
+                <span>منصة الأبحاث اللغوية والتحليل الدلالي للجذور</span>
+                <div class="lang-switch">
+                    <a href="index.html" style="color: #d98218; font-weight: bold;">العربية</a> | 
+                    <a href="index-en.html">English</a>
+                </div>
+            </div>
+        </div>
+
         <div class="brand-section">
             <div class="container">
-                <a href="home.html" class="logo">
+                <a href="index.html" class="logo">
                     <span class="logo-icon">𓂀</span>
                     <div class="logo-text">
                         <h1>ANCIENT LANGUAGES</h1>
@@ -71,7 +84,7 @@
         <nav class="main-nav">
             <div class="container">
                 <ul>
-                    <li><a href="home.html">الرئيسية</a></li>
+                    <li><a href="index.html">الرئيسية</a></li>
                     <li><a href="study.html">الأبحاث اللغوية</a></li>
                     <li><a href="https://github.io" target="_blank">محرك التوليد الدلالي</a></li>
                     <li><a href="https://github.io" target="_blank">مكتشف الجذور</a></li>
@@ -100,8 +113,8 @@
         </div>
     </footer>
 
-    <!-- كود تشغيل الخريطة وإضافة المواقع -->
-    <script src="https://unpkg.com"></script>
+    <!-- كود تشغيل الخريطة وإضافة المواقع (تم تصحيح رابط السكربت) -->
+    <script src="https://unpkg.com" crossorigin=""></script>
     <script>
         // تهيئة الخريطة وتوجيهها نحو العالم القديم (الشرق الأوسط وشمال أفريقيا)
         var map = L.map('map').setView([28.0, 32.0], 4);
@@ -111,7 +124,7 @@
             attribution: '© OpenStreetMap'
         }).addTo(map);
 
-        // قائمة المواقع اللغوية والأثرية (يمكنك إضافة المزيد بسهولة لاحقاً)
+        // قائمة المواقع اللغوية والأثرية
         var locations = [
             {
                 name: "بلاد الرافدين (أوروك)",
