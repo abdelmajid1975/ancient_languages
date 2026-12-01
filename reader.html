@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قراءة البحث | Ancient Languages - Abdelmajid Harraf</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    .article-container {
+      max-width: 850px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 6px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border: 1px solid #e8e2d9;
+    }
+    .article-header {
+      border-bottom: 2px solid #f0ebe1;
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+    }
+    .article-title {
+      font-family: 'Amiri', serif;
+      font-size: 2.2rem;
+      color: var(--dark-brown);
+      line-height: 1.3;
+      margin: 15px 0;
+    }
+    .article-meta {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .article-body {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: #2b2b2b;
+      margin-top: 25px;
+    }
+    .article-body h2, .article-body h3 {
+      font-family: 'Amiri', serif;
+      color: var(--dark-brown);
+      margin: 25px 0 12px;
+    }
+    @media (max-width: 600px) {
+      .article-container { padding: 20px; margin: 20px 15px; }
+      .article-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="top-bar">
+      <div class="container">
+        <span id="top-subtitle">منصة الأبحاث اللغوية والتحليل الدلالي للجذور</span>
+        <div class="lang-switch">
+          <a href="index.html">العربية</a> | <a href="index-en.html">English</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="brand-section">
+      <div class="container">
+        <a href="index.html" class="logo" id="logo-link">
+          <span class="logo-icon">𓂀</span>
+          <div class="logo-text">
+            <h1>ANCIENT LANGUAGES</h1>
+            <p id="logo-desc">فك شفرات اللغات القديمة وهندسة الجذور</p>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <div class="container">
+        <ul>
+          <li><a href="index.html" id="nav-home">الرئيسية</a></li>
+          <li><a href="index.html#articles" id="nav-studies" class="active">الأبحاث اللغوية</a></li>
+          <li><a href="https://github.io" target="_blank" id="nav-gen">محرك التوليد الدلالي</a></li>
+          <li><a href="https://github.io" target="_blank" id="nav-exp">مكتشف الجذور الرمزية</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <article class="article-container">
+    <header class="article-header">
+      <span class="badge" id="art-cat">دراسة لغوية</span>
+      <h1 class="article-title" id="art-title">جاري تحميل البحث...</h1>
+      <div class="article-meta" id="art-meta"></div>
+    </header>
+    <div class="article-body" id="art-content"></div>
+  </article>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Ancient Languages - عبد المجيد حراف (Abdelmajid Harraf). جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script>
+    async function renderArticle() {
+      const params = new URLSearchParams(window.location.search);
+      const fileName = params.get('file');
+      const lang = params.get('lang') || 'ar';
+
+      // ضبط اتجاه الصفحة ونصوص الترويسة حسب اللغة
+      const root = document.getElementById('html-root');
+      root.lang = lang;
+      root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      
+      if (lang === 'en') {
+        document.getElementById('top-subtitle').textContent = 'Linguistic Research & Semantic Root Analysis Platform';
+        document.getElementById('logo-desc').textContent = 'Deciphering Ancient Scripts & Root Engineering';
+        document.getElementById('logo-link').href = 'index-en.html';
+        document.getElementById('nav-home').textContent = 'Home';
+        document.getElementById('nav-home').href = 'index-en.html';
+        document.getElementById('nav-studies').textContent = 'Linguistic Studies';
+        document.getElementById('nav-studies').href = 'index-en.html#articles';
+        document.getElementById('nav-gen').textContent = 'Dual Semantic Generator';
+        document.getElementById('nav-exp').textContent = 'Symbolic Root Explorer';
+      }
+
+      if (!fileName) {
+        document.getElementById('art-title').textContent = lang === 'ar' ? 'لم يتم تحديد ملف البحث.' : 'No study file specified.';
+        return;
+      }
+
+      try {
+        const res = await fetch(`https://githubusercontent.com{fileName}`);
+        if (!res.ok) throw new Error('File not found');
+        const text = await res.text();
+        
+        const parts = text.split('---');
+        if (parts.length >= 3) {
+          const meta = parts[1];
+          const bodyMarkdown = parts.slice(2).join('---');
+
+          document.getElementById('art-title').textContent = (meta.match(/title:\s*["']?(.*?)["']?\n/) || [])[1] || '';
+          document.getElementById('art-cat').textContent = (meta.match(/category:\s*["']?(.*?)["']?\n/) || [])[1] || '';
+          const author = (meta.match(/author:\s*["']?(.*?)["']?\n/) || [])[1] || 'Abdelmajid Harraf';
+          document.getElementById('art-meta').innerHTML = `<strong>${author}</strong>`;
+          document.getElementById('art-content').innerHTML = marked.parse(bodyMarkdown);
+        }
+      } catch (err) {
+        document.getElementById('art-title').textContent = lang === 'ar' ? 'تعذر تحميل البحث المطلوب.' : 'Failed to load the requested study.';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', renderArticle);
+  </script>
+</body>
+</html>
