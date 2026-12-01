@@ -7,14 +7,16 @@ public_folder: "/images"
 
 collections:
   - name: "articles"
-    label: "الأبحاث اللغوية"
+    label: "الأبحاث اللغوية (Linguistic Studies)"
     folder: "articles"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
-      - {label: "عنوان البحث", name: "title", widget: "string"}
-      - {label: "التصنيف", name: "category", widget: "string", default: "التحليل الهندسي والدلالي"}
-      - {label: "تاريخ النشر", name: "date", widget: "datetime"}
-      - {label: "الصورة الرئيسية", name: "image", widget: "image", required: false}
-      - {label: "ملخص قصير", name: "summary", widget: "text"}
-      - {label: "نص البحث كاملاً", name: "body", widget: "markdown"}
+      - {label: "اللغة / Language", name: "lang", widget: "select", options: ["ar", "en"], default: "ar"}
+      - {label: "عنوان البحث / Title", name: "title", widget: "string"}
+      - {label: "المؤلف / Author", name: "author", widget: "string", default: "عبد المجيد حراف (Abdelmajid Harraf)"}
+      - {label: "التصنيف / Category", name: "category", widget: "string", default: "التحليل الهندسي والدلالي"}
+      - {label: "تاريخ النشر / Date", name: "date", widget: "datetime"}
+      - {label: "الصورة الرئيسية / Featured Image", name: "image", widget: "image", required: false}
+      - {label: "ملخص قصير / Summary", name: "summary", widget: "text"}
+      - {label: "نص البحث كاملاً / Body", name: "body", widget: "markdown"}
